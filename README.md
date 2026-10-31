@@ -1,23 +1,27 @@
 # Bioinformatics Portfolio Projects
 
-This repository collects selected bioinformatics portfolio projects, analysis scripts, workflow notes, and small applications from my computational biology training.
+Selected proof-of-work projects in sequence analysis, transcriptomics, alternative splicing, metabolic modeling, and interactive visualization.
 
-The projects focus on sequence analysis, transcriptomics, alternative splicing workflows, exploratory visualization, and compact reproducible analysis utilities.
+Start with the first three projects. The table lists each project's status and an output to inspect.
 
 ## Repository Overview
 
-| Folder | Focus | Main tools |
-| --- | --- | --- |
-| `sequence-alignment-and-scoring-matrices/` | PAM scoring matrices and sequence alignment methods | Python, NumPy, pandas, matplotlib, Jupyter |
-| `protein-domain-annotation-mini-organism/` | ORF-level protein annotation with BLAST, Pfam, and marker-gene placement | Python, Biopython, pandas, matplotlib |
-| `geo-psoriasis-expression-analysis/` | GEO psoriasis expression analysis with differential testing and result plots | R, GEOquery, Biobase |
-| `bioinformatics-python-scripts/` | Small reproducible bioinformatics utilities and analysis scripts | Python, pandas, SciPy, matplotlib |
-| `rna-seq-alternative-splicing-rmats/` | RNA-seq alternative splicing workflow notes | STAR, rMATS, rmats2sashimiplot, shell |
-| `interactive-shiny-dashboards/` | Interactive data exploration applications | R, Shiny, ggplot2, DT |
-| [`splicing-pathogenicity-imat-demo/`](splicing-pathogenicity-imat-demo/) | Three-stage Human-GEM iMAT workflow on a synthetic 200-sample cohort, with computed matrices, figures, and an HTML results report | Python, COBAMP, TROPPO, Human-GEM, Gurobi, R |
-| [`imat-tool/`](imat-tool/) | Interactive terminal tool for per-sample Human-GEM iMAT, Fisher and reporter-like analysis, and optional gene zeroing, with a synthetic demo | Python, COBAMP, TROPPO, Human-GEM, Gurobi |
+| Project | Status | Focus | Main tools | Inspect |
+| --- | --- | --- | --- | --- |
+| [`imat-tool/`](imat-tool/) | Complete | Interactive terminal tool for per-sample Human-GEM iMAT, Fisher and reporter-like analysis, and optional gene zeroing, with a synthetic demo | Python, COBAMP, TROPPO, Human-GEM, Gurobi | [Demo results](imat-tool/demo_results/) |
+| [`splicing-pathogenicity-imat-demo/`](splicing-pathogenicity-imat-demo/) | Complete | Three-stage Human-GEM iMAT workflow on a synthetic 200-sample cohort, with computed matrices, figures, and an HTML results report | Python, COBAMP, TROPPO, Human-GEM, Gurobi, R | [Live report](https://bioinformatikci.github.io/insights-from-biodata/projects/synthetic-imat/index.html) |
+| [`geo-psoriasis-expression-analysis/`](geo-psoriasis-expression-analysis/) | Complete | GEO psoriasis expression analysis with differential testing and result plots | R, GEOquery, Biobase | [Report](geo-psoriasis-expression-analysis/reports/original_analysis_report.pdf) |
+| [`protein-domain-annotation-mini-organism/`](protein-domain-annotation-mini-organism/) | Complete | ORF-level protein annotation with BLAST, Pfam, and marker-gene placement | Python, Biopython, pandas, matplotlib | [Report](protein-domain-annotation-mini-organism/reports/protein_domain_annotation_report.pdf) |
+| [`sequence-alignment-and-scoring-matrices/`](sequence-alignment-and-scoring-matrices/) | Complete | PAM scoring matrices and sequence alignment methods | Python, NumPy, pandas, matplotlib, Jupyter | [Report](sequence-alignment-and-scoring-matrices/sequence_alignment_report.pdf) |
+| [`bioinformatics-python-scripts/`](bioinformatics-python-scripts/) | Complete | Small reproducible bioinformatics utilities and analysis scripts | Python, pandas, SciPy, matplotlib | [README](bioinformatics-python-scripts/README.md) |
+| [`interactive-shiny-dashboards/`](interactive-shiny-dashboards/) | Complete | Interactive data exploration applications | R, Shiny, ggplot2, DT | [README](interactive-shiny-dashboards/README.md) |
+| [`rna-seq-alternative-splicing-rmats/`](rna-seq-alternative-splicing-rmats/) | Notes-only | RNA-seq alternative splicing workflow notes | STAR, rMATS, rmats2sashimiplot, shell | [README](rna-seq-alternative-splicing-rmats/README.md) |
+
+For a full RNA-seq example, see [`rna-seq-workflow`](https://github.com/Bioinformatikci/rna-seq-workflow). For a worked splicing analysis, see [`rmats-ad-skipped-exon-analysis`](https://github.com/Bioinformatikci/rmats-ad-skipped-exon-analysis).
 
 ## Highlighted Work
+
+- [Interactive iMAT tool](imat-tool/): run per-sample Human-GEM iMAT from a terminal prompt, then inspect the bundled [demo results](imat-tool/demo_results/). Synthetic demo results are not biological or clinical findings.
 
 - Sequence alignment notebook with PAM-style matrix calculations and a rendered HTML version for quick review.
 - Protein-domain annotation project with ORF annotations, Pfam architecture plots, and marker-gene phylogenetic placement.
@@ -42,7 +46,7 @@ The projects focus on sequence analysis, transcriptomics, alternative splicing w
 
 ## Notes On Authorship
 
-The repository contains Burak Keskin's portfolio work. The synthetic iMAT demonstration includes analysis code, artificial inputs, and presentation materials developed with Codex assistance. Its README identifies the calculated outputs, source model, reproducibility requirements, and interpretation limits.
+The repository contains Burak Keskin's portfolio work. The synthetic iMAT demonstration includes analysis code, artificial inputs, and presentation materials developed with Codex assistance, and `imat-tool/` was developed with Codex and Claude assistance. Their READMEs identify the calculated outputs, source model, reproducibility requirements, and interpretation limits.
 
 ## Repository Status
 
