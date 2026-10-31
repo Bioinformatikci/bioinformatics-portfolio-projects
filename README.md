@@ -15,6 +15,7 @@ The projects focus on sequence analysis, transcriptomics, alternative splicing w
 | `rna-seq-alternative-splicing-rmats/` | RNA-seq alternative splicing workflow notes | STAR, rMATS, rmats2sashimiplot, shell |
 | `interactive-shiny-dashboards/` | Interactive data exploration applications | R, Shiny, ggplot2, DT |
 | [`splicing-pathogenicity-imat-demo/`](splicing-pathogenicity-imat-demo/) | Three-stage Human-GEM iMAT workflow on a synthetic 200-sample cohort, with computed matrices, figures, and an HTML results report | Python, COBAMP, TROPPO, Human-GEM, Gurobi, R |
+| [`imat-tool/`](imat-tool/) | Interactive terminal tool for per-sample Human-GEM iMAT, Fisher and reporter-like analysis, and optional gene zeroing, with a synthetic demo | Python, COBAMP, TROPPO, Human-GEM, Gurobi |
 
 ## Highlighted Work
 
@@ -47,7 +48,7 @@ The repository contains Burak Keskin's portfolio work. The synthetic iMAT demons
 
 This is a portfolio-oriented repository. Some scripts are compact analysis examples or workflow notes rather than fully packaged software. Where external datasets are required, the relevant project README explains the expected input files.
 
-Large raw sequencing files, model archives, and temporary analysis outputs are excluded from version control. The synthetic iMAT project includes curated compressed reaction matrices and result tables so the figures can be audited without rerunning the solver. Small coursework datasets needed by the Shiny examples are included so those apps can be reviewed locally.
+Large raw sequencing files, model archives, and temporary analysis outputs are excluded from version control. The exception is `imat-tool/`, which bundles the Human-GEM 1.12.0 SBML model so the tool runs as cloned. The synthetic iMAT project includes curated compressed reaction matrices and result tables so the figures can be audited without rerunning the solver. Small coursework datasets needed by the Shiny examples are included so those apps can be reviewed locally.
 
 ## Suggested Use
 

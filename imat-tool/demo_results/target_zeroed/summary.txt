@@ -1,0 +1,18 @@
+Target-zeroed iMAT analysis summary
+Case group: ad; control group: control; controls: 10; cases: 10
+Solver: GUROBI; baseline: expression_only/run_003
+Target pairs: 4; expression cells changed to 0: 4
+Control expression cells changed: 0; control reaction cells changed: 0
+Reactions changed in at least one case: 1238
+Fisher reactions: raw p < 0.05 = 2667; BH p < 0.05 = 2187
+Reporter-like pathways: corrected p < 0.05 = 9; BH p < 0.05 = 3
+Files:
+  targets_used.tsv: validated sample-gene pairs
+  zeroing_audit.tsv / zeroing_qc.tsv: changes and control checks
+  human_gem_expression_after_zeroing.tsv: model-mapped expression after changes
+  vectors/: one reaction vector per sample
+  reaction_activity_matrix.tsv / sample_summary.tsv: iMAT results
+  sample_reaction_changes.tsv: activity gains/losses per sample
+  statistics/fisher_all_reactions.tsv: case versus control Fisher tests
+  reporter/reporter_like_all_pathways.tsv: pathway results
+  analysis_summary.tsv: machine-readable counts
