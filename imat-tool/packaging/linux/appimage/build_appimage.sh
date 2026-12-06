@@ -62,13 +62,14 @@ chmod 0755 "$APPIMAGETOOL"
 
 [[ -z "$(git -C "$ROOT" status --porcelain --untracked-files=no -- .)" ]] \
     || echo "Note: uncommitted changes are NOT included; the image is built from HEAD."
-VERSION="$(git -C "$ROOT" show HEAD:./VERSION | tr -d '[:space:]')"
+PREFIX="$(git -C "$ROOT" rev-parse --show-prefix)"  # "" or "<subfolder>/" inside a larger repository
+VERSION="$(git -C "$ROOT" show "HEAD:${PREFIX}VERSION" | tr -d '[:space:]')"
 [[ -n "$VERSION" ]] || die "VERSION is empty"
 
 log "Sanitized source tree from HEAD $(git -C "$ROOT" rev-parse --short HEAD) (tools/make_dist.py)"
 rm -rf "$WORK_DIR/export" "$WORK_DIR/zip" "$APPDIR"
 mkdir -p "$WORK_DIR/export" "$WORK_DIR/zip" "$APPDIR/usr/python"
-git -C "$ROOT" archive "HEAD:./" | tar --extract --file - --directory "$WORK_DIR/export"
+git -C "$ROOT" archive "HEAD:${PREFIX}" | tar --extract --file - --directory "$WORK_DIR/export"
 python3 "$WORK_DIR/export/tools/make_dist.py" --out "$WORK_DIR/zip" --version "$VERSION"
 unzip -q "$WORK_DIR/zip/imat_tool-$VERSION.zip" -d "$WORK_DIR/zip"
 mv "$WORK_DIR/zip/imat_tool-$VERSION" "$APPDIR/usr/app"
