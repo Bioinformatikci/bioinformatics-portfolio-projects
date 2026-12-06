@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# AppImage entry point. Uses only the bundled Python (never the host Python or a .venv).
+#   ./imat_tool-<version>-x86_64.AppImage                 browser GUI
+#   ./imat_tool-<version>-x86_64.AppImage --no-browser    GUI, only print the address
+#   ./imat_tool-<version>-x86_64.AppImage --cli           interactive terminal version
+# Results, uploads and caches go to $IMAT_HOME (default ~/imat_tool_results); the image is read-only.
+set -euo pipefail
+
+HERE="$(CDPATH= cd -- "$(dirname -- "$(readlink -f -- "$0")")" && pwd)"
+unset PYTHONPATH PYTHONHOME VIRTUAL_ENV
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export IMAT_FROZEN=1
+export IMAT_HOME="${IMAT_HOME:-${HOME:?HOME must be set}/imat_tool_results}"
+mkdir -p "$IMAT_HOME"
+
+PYTHON="$HERE/usr/python/bin/python3.10"
+if [[ ! -x "$PYTHON" ]]; then
+    echo "Human-GEM iMAT AppImage is incomplete: bundled Python is missing." >&2
+    exit 126
+fi
+
+# Double-clicked from a file manager (no terminal): reopen in a terminal window so the
+# server address is visible and closing the window stops the tool.
+IMAT_ROOT="$HERE/usr/app"
+# shellcheck source=/dev/null
+. "$IMAT_ROOT/tools/launcher.sh"
+if imat_need_terminal "$@"; then imat_open_terminal "${APPIMAGE:-$0}" "$@"; fi
+
+entry="imat_gui.py"
+if [[ "${1:-}" == "--cli" ]]; then
+    shift
+    entry="patient_specific_imat_run.py"
+fi
+
+cd "$IMAT_HOME"
+if [[ "$entry" == "imat_gui.py" ]]; then
+    echo "Human-GEM iMAT tool. Results folder: $IMAT_HOME"
+    echo "Close this window or press Ctrl+C to stop the server."
+fi
+status=0
+"$PYTHON" "$IMAT_ROOT/$entry" "$@" || status=$?
+if [[ $status -ne 0 && $status -ne 130 ]]; then
+    echo "The tool stopped with an error (exit code $status). See the messages above." >&2
+    imat_pause
+elif [[ "$entry" == "patient_specific_imat_run.py" ]]; then
+    imat_pause
+fi
+exit "$status"

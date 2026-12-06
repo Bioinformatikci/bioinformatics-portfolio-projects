@@ -1,0 +1,85 @@
+SUBSYSTEM	Freq
+Acylglycerides metabolism	1
+Alanine, aspartate and glutamate metabolism	10
+Amino sugar and nucleotide sugar metabolism	5
+Androgen metabolism	6
+Arachidonic acid metabolism	17
+Arginine and proline metabolism	4
+Beta oxidation of even-chain fatty acids (mitochondrial)	3
+Beta oxidation of unsaturated fatty acids (n-9) (mitochondrial)	9
+Beta-alanine metabolism	2
+Bile acid biosynthesis	32
+Bile acid recycling	4
+Biopterin metabolism	2
+Biotin metabolism	11
+Blood group biosynthesis	26
+Butanoate metabolism	2
+C5-branched dibasic acid metabolism	2
+Carnitine shuttle (cytosolic)	5
+Carnitine shuttle (endoplasmic reticular)	2
+Carnitine shuttle (mitochondrial)	16
+Cholesterol biosynthesis 1 (Bloch pathway)	14
+Cholesterol metabolism	6
+Chondroitin / heparan sulfate biosynthesis	2
+Chondroitin sulfate degradation	11
+Cysteine and methionine metabolism	9
+Drug metabolism	39
+Eicosanoid metabolism	2
+Exchange/demand reactions	109
+Fatty acid biosynthesis	1
+Fatty acid biosynthesis (even-chain)	1
+Fatty acid desaturation (even-chain)	8
+Fatty acid desaturation (odd-chain)	2
+Fatty acid oxidation	17
+Folate metabolism	9
+Formation and hydrolysis of cholesterol esters	2
+Fructose and mannose metabolism	2
+Galactose metabolism	4
+Glutathione metabolism	3
+Glycerolipid metabolism	1
+Glycerophospholipid metabolism	10
+Glycine, serine and threonine metabolism	7
+Glycolysis / Gluconeogenesis	6
+Glycosphingolipid biosynthesis-ganglio series	10
+Glycosphingolipid biosynthesis-globo series	1
+Glycosphingolipid biosynthesis-lacto and neolacto series	16
+Glycosphingolipid metabolism	5
+Heme synthesis	1
+Histidine metabolism	4
+Inositol phosphate metabolism	18
+Isolated	5
+Leukotriene metabolism	2
+Linoleate metabolism	1
+Lysine metabolism	2
+Miscellaneous	7
+N-glycan metabolism	6
+Nicotinate and nicotinamide metabolism	5
+Nucleotide metabolism	8
+O-glycan metabolism	3
+Omega-3 fatty acid metabolism	2
+Pantothenate and CoA biosynthesis	2
+Pentose phosphate pathway	9
+Phenylalanine, tyrosine and tryptophan biosynthesis	28
+Porphyrin metabolism	1
+Propanoate metabolism	4
+Prostaglandin biosynthesis	4
+Protein assembly	3
+Protein degradation	1
+Purine metabolism	18
+Pyrimidine metabolism	13
+Pyruvate metabolism	3
+Retinol metabolism	4
+Sphingolipid metabolism	24
+Starch and sucrose metabolism	2
+Steroid metabolism	16
+Sulfur metabolism	3
+Thiamine metabolism	3
+Transport reactions	570
+Tricarboxylic acid cycle and glyoxylate/dicarboxylate metabolism	8
+Tryptophan metabolism	3
+Tyrosine metabolism	15
+Urea cycle	1
+Valine, leucine, and isoleucine metabolism	1
+Vitamin B2 metabolism	1
+Vitamin D metabolism	1
+Xenobiotics metabolism	3

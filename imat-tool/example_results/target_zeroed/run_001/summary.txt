@@ -1,0 +1,21 @@
+Target-zeroed iMAT analysis summary
+Case group: ad; control group: control; controls: 4; cases: 4
+Solver: GUROBI; baseline: expression_only/run_001
+Target pairs: 8; expression cells changed to 0: 8
+Control expression cells changed: 0; control reaction cells changed: 0
+Reactions changed in at least one ad sample: 2033
+Fisher reactions (ad versus control): raw p < 0.05 = 1260
+Reporter-like input: reactions with raw p < 0.05
+Reporter-like pathways: corrected p < 0.05 = 0
+Reporter-like pathways with an undefined corrected p: 84 (every altered reaction had the same Fisher p-value, so permutation cannot test them; this is a sample-size limit, not a negative result)
+Files:
+  targets_used.tsv: validated sample-gene pairs
+  zeroing_audit.tsv / zeroing_qc.tsv: changes and control checks
+  human_gem_expression_after_zeroing.tsv: model-mapped expression after changes
+  vectors/: one reaction vector per sample
+  reaction_activity_matrix.tsv / sample_summary.tsv: iMAT results
+  sample_reaction_changes.tsv: activity gains/losses per sample
+  statistics/fisher_all_reactions.tsv: ad versus control Fisher tests
+  reporter/reporter_like_all_pathways.tsv: pathway results
+  figures/: active_reactions_before_after.png, reaction_changes.png, fisher_reactions.png, reporter_pathways.png
+  analysis_summary.tsv: machine-readable counts

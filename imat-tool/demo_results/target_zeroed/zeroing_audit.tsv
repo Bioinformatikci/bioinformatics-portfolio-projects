@@ -1,5 +1,0 @@
-sample_id	gene_id	category	value_before	value_after	status
-ad_001	ENSG00000169710	user_low	10.944796	0.0	newly_zeroed
-ad_001	ENSG00000100075	user_low	21.307266	0.0	newly_zeroed
-ad_002	ENSG00000174640	user_low	13.035358	0.0	newly_zeroed
-ad_002	ENSG00000085563	user_low	20.050918	0.0	newly_zeroed
