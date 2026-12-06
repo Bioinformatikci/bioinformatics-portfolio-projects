@@ -1,8 +1,8 @@
 # Protein Domain Annotation of a Mini-Organism ORF Set
 
-This repository presents a compact protein annotation workflow for a small set of predicted open reading frames (ORFs). The analysis combines homology search, Pfam domain evidence, manual functional interpretation, and marker-gene phylogenetic placement.
+This project presents a compact protein annotation workflow for a small set of predicted open reading frames (ORFs). The analysis combines homology search, Pfam domain evidence, manual functional interpretation, and marker-gene phylogenetic placement.
 
-The project was originally developed as a team-based academic analysis by Burak Keskin and Riza Bilgin, then reorganized into a clean portfolio repository. The analysis code and project work are not AI-generated; Codex was used only to help curate the repository structure and improve documentation wording.
+The project was originally developed as a team-based academic analysis by Burak Keskin and Riza Bilgin, then reorganized into a portfolio project. The analysis code and project work are not AI-generated; Codex was used only to help curate the folder structure and improve documentation wording.
 
 ## Project Summary
 
@@ -10,10 +10,10 @@ The workflow annotates 12 predicted proteins from a mystery mini-organism FASTA 
 
 The final interpretation identifies the ORF set as most consistent with a hyperthermophilic methanogenic archaeon closely matching *Methanocaldococcus jannaschii*.
 
-## Repository Structure
+## Folder Structure
 
 ```text
-protein_domain_annotation_term_project/
+protein-domain-annotation-mini-organism/
   README.md
   requirements.txt
   notebooks/
@@ -37,7 +37,7 @@ protein_domain_annotation_term_project/
 
 - `data/mystery_orfs.fasta`: predicted protein sequences used as the primary input.
 
-The notebook can be run from the repository root or from the `notebooks/` directory. Output paths are resolved relative to the repository structure.
+The notebook can be run from this project folder or from its `notebooks/` directory. Output paths are resolved relative to the project folder.
 
 ## Methods
 

@@ -1,8 +1,8 @@
 # GEO Psoriasis Expression Analysis
 
-This repository contains a compact R pipeline for differential expression and correlation-shift analysis using the public GEO dataset `GSE52471`. The project was originally developed as an academic analysis by Burak Keskin and has been reorganized as a professional portfolio repository.
+This project contains a compact R pipeline for differential expression and correlation-shift analysis using the public GEO dataset `GSE52471`. The project was originally developed as an academic analysis by Burak Keskin and has been reorganized as a portfolio project.
 
-The analysis code is not AI-generated; Codex was used only to help curate the repository structure and improve documentation wording.
+The analysis code is not AI-generated; Codex was used only to help curate the folder structure and improve documentation wording.
 
 ## Data Source
 
@@ -21,10 +21,10 @@ The analysis code is not AI-generated; Codex was used only to help curate the re
 - Test pairwise Pearson and Spearman correlation shifts among the top-ranked probes.
 - Export reproducible tables and diagnostic plots.
 
-## Repository Structure
+## Folder Structure
 
 ```text
-geo_psoriasis_expression_analysis_hw3/
+geo-psoriasis-expression-analysis/
   README.md
   src/
     run_psoriasis_expression_analysis.R
@@ -52,7 +52,7 @@ Running the pipeline creates:
 - `results/plots/pvalue_distribution_raw_scale.png`
 - `results/plots/top_gene_expression_heatmap.png`
 
-The large full differential-expression tables are treated as reproducible generated outputs and are excluded from version control. Compact summary outputs, significant-gene lists, correlation-shift tests, and plots are kept in the repository for portfolio review.
+The large full differential-expression tables are treated as reproducible generated outputs and are excluded from version control. Compact summary outputs, significant-gene lists, correlation-shift tests, and plots are kept in this folder for portfolio review.
 
 ## Result Preview
 
@@ -79,7 +79,7 @@ install.packages("BiocManager")
 BiocManager::install(c("GEOquery", "Biobase"))
 ```
 
-Run the analysis from the repository root:
+Run the analysis from this project folder (`geo-psoriasis-expression-analysis/`):
 
 ```bash
 Rscript src/run_psoriasis_expression_analysis.R
