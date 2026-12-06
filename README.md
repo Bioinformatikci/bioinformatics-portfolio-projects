@@ -54,6 +54,10 @@ This is a portfolio-oriented repository. Some scripts are compact analysis examp
 
 Large raw sequencing files, model archives, and temporary analysis outputs are excluded from version control. The exception is `imat-tool/`, which bundles the Human-GEM 1.12.0 SBML model so the tool runs as cloned; its single-file Linux AppImage is attached to a GitHub release instead of being committed. The synthetic iMAT project includes curated compressed reaction matrices and result tables so the figures can be audited without rerunning the solver. Small coursework datasets needed by the Shiny examples are included so those apps can be reviewed locally.
 
+## License
+
+The repository is licensed under the [MIT License](LICENSE), except [`imat-tool/`](imat-tool/), which is licensed under the [GNU General Public License v3.0](imat-tool/LICENSE). The bundled Human-GEM 1.12.0 model is used under [CC BY 4.0](imat-tool/third_party_licenses/Human-GEM-CC-BY-4.0.md).
+
 ## Suggested Use
 
 Start with the project-level README files inside each folder. They explain what each project contains, which tools are involved, and whether the files are intended to be run directly or reviewed as coursework/workflow examples.

@@ -6,8 +6,8 @@ This folder contains Python scripts written while practicing bioinformatics prog
 
 | Script | Purpose |
 | --- | --- |
-| `gbm_gene_expression_analysis.py` | Reads a GBM expression table, calculates fold changes, runs Welch's t-tests, and writes filtered result tables. |
-| `gbm_volcano_plot.py` | Creates a basic volcano-style scatter plot from processed GBM expression results. |
+| `gbm_gene_expression_analysis.py` | Reads a GBM expression table, averages probes per gene, calculates fold changes, runs Welch's t-tests with Benjamini-Hochberg correction, and writes filtered result tables. |
+| `gbm_volcano_plot.py` | Creates a volcano plot from the GBM results, highlighting genes with BH-adjusted p <= 0.05. |
 | `genome_assembly_shortest_superstring.py` | Reads FASTA fragments and builds a greedy shortest-superstring assembly. |
 | `lcsm_shared_motif_search.py` | Searches for the longest shared motif across FASTA sequences. |
 | `sliding_motif_tracker.py` | Searches for a motif chain within FASTA sequences and writes hit positions. |
@@ -26,7 +26,7 @@ This folder contains Python scripts written while practicing bioinformatics prog
 
 | Script | Expected input | Generated output |
 | --- | --- | --- |
-| `gbm_gene_expression_analysis.py` | `HW_GBM.csv` | `FC_increase.csv`, `FC_decrease.csv`, `gbm_expression_results.csv`, `p_005.csv`, `P_001.csv` |
+| `gbm_gene_expression_analysis.py` | `HW_GBM.csv` | `gbm_expression_results.csv`, `FC_increase.csv`, `FC_decrease.csv`, `p_005.csv`, `P_001.csv`, `bh_005.csv` |
 | `gbm_volcano_plot.py` | `gbm_expression_results.csv` | `gbm_volcano_plot.png` |
 | `genome_assembly_shortest_superstring.py` | `gen.fasta` | Shortest superstring printed to standard output |
 | `lcsm_shared_motif_search.py` | FASTA file given as the first argument (default `sequences.fasta`) | Longest shared motif printed to standard output |
@@ -46,6 +46,8 @@ python genome_assembly_shortest_superstring.py
 Recommended Python packages for the full folder are `pandas`, `numpy`, `scipy`, `matplotlib`, and `matplotlib-venn`.
 
 ## Notes
+
+`HW_GBM.csv` is expected to have a `GeneName` column followed by 5 GBM sample columns and then the normal tissue sample columns (change `N_GBM_SAMPLES` in the script for other layouts). Probes of the same gene are averaged before testing.
 
 These scripts are educational and exploratory. A future improvement would be to standardize command-line arguments and add small synthetic example input files for every script.
 

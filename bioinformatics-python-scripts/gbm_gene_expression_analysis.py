@@ -1,33 +1,49 @@
-import pandas as pd
+"""GBM vs normal tissue expression summary: fold changes, Welch t-tests and BH correction.
+
+Input: HW_GBM.csv with a GeneName column, then the GBM sample columns, then the normal
+tissue sample columns. Probes of the same gene are averaged per sample first.
+"""
 import numpy as np
+import pandas as pd
 from scipy import stats
 
+INPUT = "HW_GBM.csv"
+N_GBM_SAMPLES = 5  # the first 5 sample columns are GBM; all remaining sample columns are normal tissue
 
 
-df1 = pd.read_csv("HW_GBM.csv")
+def bh_adjust(p_values):
+    """Benjamini-Hochberg adjusted p-values."""
+    p = np.asarray(p_values, dtype=float)
+    order = np.argsort(p)
+    ranked = p[order] * len(p) / np.arange(1, len(p) + 1)
+    adjusted = np.minimum.accumulate(ranked[::-1])[::-1]
+    result = np.empty_like(adjusted)
+    result[order] = np.minimum(adjusted, 1.0)
+    return result
 
-df1['Fold_Change'] = (df1.iloc[:, 1:6].mean(axis=1)) / (df1.iloc[:, 6:].mean(axis=1))
-df2 = df1.groupby("GeneName").mean()
-df2["Fold_Change_Log2"] = np.log2(df2["Fold_Change"])
 
-fc_change_increase = df2[df2["Fold_Change_Log2"]>=1][["Fold_Change_Log2"]]
-fc_change_increase.to_csv("FC_increase.csv")
+def main():
+    raw = pd.read_csv(INPUT)
+    genes = raw.groupby("GeneName").mean(numeric_only=True)
+    if genes.shape[1] <= N_GBM_SAMPLES:
+        raise ValueError(f"{INPUT} needs more than {N_GBM_SAMPLES} sample columns.")
+    gbm = genes.iloc[:, :N_GBM_SAMPLES]
+    normal = genes.iloc[:, N_GBM_SAMPLES:]
 
-fc_change_decrease = df2[df2["Fold_Change_Log2"]<=-1][["Fold_Change_Log2"]]
-fc_change_decrease.to_csv("FC_decrease.csv")
+    results = genes.copy()
+    results["Fold_Change"] = gbm.mean(axis=1) / normal.mean(axis=1)
+    results["Fold_Change_Log2"] = np.log2(results["Fold_Change"])
+    _, p_values = stats.ttest_ind(gbm, normal, axis=1, equal_var=False)
+    results["p_value"] = p_values
+    results["p_adjusted_bh"] = bh_adjust(results["p_value"].fillna(1.0))
+    results.to_csv("gbm_expression_results.csv")
 
-t_stats = []
-p_values = []
-for i,r in df2.iterrows():
-    gbm = r.iloc[:5]
-    tissue = r.iloc[5:12]
-    t, p = stats.ttest_ind(gbm, tissue,equal_var=False)
-    p_values.append(p)
+    results.loc[results["Fold_Change_Log2"] >= 1, ["Fold_Change_Log2"]].to_csv("FC_increase.csv")
+    results.loc[results["Fold_Change_Log2"] <= -1, ["Fold_Change_Log2"]].to_csv("FC_decrease.csv")
+    results[results["p_value"] <= 0.05].to_csv("p_005.csv")
+    results[results["p_value"] <= 0.01].to_csv("P_001.csv")
+    results[results["p_adjusted_bh"] <= 0.05].to_csv("bh_005.csv")
 
-df2['p_value'] = p_values
-df2.to_csv("gbm_expression_results.csv")
 
-p_005 = df2[df2["p_value"]<=0.05]
-p_005.to_csv("p_005.csv")
-p_001 = df2[df2["p_value"]<=0.01]
-p_001.to_csv("P_001.csv")
+if __name__ == "__main__":
+    main()
