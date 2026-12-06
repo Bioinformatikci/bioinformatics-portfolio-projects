@@ -1,0 +1,70 @@
+Human-GEM iMAT tool 1.0.1 - Windows
+====================================
+
+What it is
+  A browser-based tool that turns a gene-expression matrix into per-sample metabolic
+  reaction activity (Human-GEM + iMAT), then compares your case and control groups.
+  Your input files are never changed. For research use only.
+
+Requirements
+  - Windows 10 or 11, 64-bit.
+  - About 1.5 GB free disk space for the program, plus space for your results.
+  - 12 GB or more free RAM is recommended for full analyses (the tool then uses 2
+    workers; with less RAM it automatically uses 1). Python is NOT needed - it is included.
+  - Internet is NOT needed.
+
+Install
+  1. Double-click imat_tool-1.0.1-Setup.exe. No administrator rights are needed.
+     (Installing over 1.0.0 is fine; your results are kept.)
+  2. Windows SmartScreen may say "Windows protected your PC" because the installer is not
+     code-signed. Click "More info", then "Run anyway".
+  3. Keep the default folder (%LOCALAPPDATA%\imat_tool) - a short path avoids Windows
+     path-length problems. Optionally tick "Create a desktop shortcut".
+
+Start
+  Start menu -> "Human-GEM iMAT". A console window opens and prints the address of the
+  tool (http://127.0.0.1:<port>); your browser opens it automatically. Keep the console
+  window open while you work. Close it (or press Ctrl+C) to stop the tool.
+
+Solver (important)
+  - Gurobi is STRONGLY recommended. GLPK also works but is very slow on full Human-GEM
+    (more than 10 minutes per sample).
+  - Gurobi needs your own license. The license is personal and is NOT included in this
+    installer. Save your gurobi.lic in your home folder (C:\Users\<you>\gurobi.lic) or
+    choose "Gurobi with a license file" on the Solver step. Academic licenses are free
+    from gurobi.com.
+  - If your Windows user name contains non-English letters (for example s with cedilla,
+    dotless i, u with umlaut), put gurobi.lic in a plain folder such as
+    C:\gurobi\gurobi.lic and choose it under "Gurobi with a license file".
+
+Model
+  - Default: the bundled Human-GEM 1.12.0, checksum-verified. The file is
+    %LOCALAPPDATA%\imat_tool\app\model\Human-GEM-1.12.0.xml
+  - To use another model (for example a newer Human-GEM release from
+    https://github.com/SysBioChalmers/Human-GEM): on the Solver step choose
+    "My own SBML model file", type the path of the .xml file and press "Check model".
+    The tool reads it once (about a minute) and shows its reaction and gene counts.
+  - The model must contain the reactions MAR09034, MAR09048 and MAR13082 and use the same
+    gene IDs as your expression file (Ensembl IDs for Human-GEM).
+  - Results with another model are not verified against the original tool. Each run
+    records which model it used (run_info.json), and runs of different models are never mixed.
+  - Terminal version: set IMAT_MODEL to the model path before starting.
+
+Where results go
+  C:\Users\<you>\imat_tool_results   (change it by setting the IMAT_HOME environment variable)
+  Uninstalling does NOT delete your results.
+
+Terminal version
+  Run  "%LOCALAPPDATA%\imat_tool\imat_tool.cmd" --cli  in a Command Prompt.
+
+Uninstall
+  Settings -> Apps -> Human-GEM iMAT -> Uninstall.
+
+Troubleshooting
+  - "Something went wrong reading the SBML model" (version 1.0.0 only): fixed in 1.0.1.
+    It happened when the Windows user folder had non-English letters, or when Gurobi
+    could not start. Version 1.0.1 reads such folders and names the real cause.
+  - Antivirus software can slow the first start. Allow the install folder if needed.
+  - "Another analysis is already running": only one analysis can run per results folder.
+    Wait for it or cancel it from the Run page.
+  - Keep IMAT_HOME short (under about 100 characters).
