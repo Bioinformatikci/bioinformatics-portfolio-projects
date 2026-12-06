@@ -16,11 +16,11 @@ uploaded anywhere); a terminal version is included too. R is not needed.
 
 There are two ways to use it. Both run the same code and give the same results.
 
-| | AppImage (download and run) | Source (inspect and change) |
-|---|---|---|
-| What you get | One file with Python 3.10, every package and gurobipy inside | This folder: all Python code, tests and build scripts |
-| Needs | Linux x86_64, glibc 2.27+ (Ubuntu 18.04 or newer) | Linux x86_64, Python 3.10, internet once for packages |
-| Get it | [GitHub release `imat-tool-v1.0.1`](https://github.com/Bioinformatikci/bioinformatics-portfolio-projects/releases/tag/imat-tool-v1.0.1) | `git clone` this repository |
+| | AppImage (download and run) | Windows installer | Source (inspect and change) |
+|---|---|---|---|
+| What you get | One file with Python 3.10, every package and gurobipy inside | `imat_tool-1.0.1-Setup.exe`, a per-user installer with everything inside | This folder: all Python code, tests and build scripts |
+| Needs | Linux x86_64, glibc 2.27+ (Ubuntu 18.04 or newer) | Windows 10 or 11, 64-bit | Linux x86_64, Python 3.10, internet once for packages |
+| Get it | [GitHub release `imat-tool-v1.0.1`](https://github.com/Bioinformatikci/bioinformatics-portfolio-projects/releases/tag/imat-tool-v1.0.1) | Same release; see [`packaging/windows/`](packaging/windows/) | `git clone` this repository |
 
 ## Quick start with the AppImage (no installation)
 
@@ -36,6 +36,17 @@ Options: `--cli` (terminal version), `--no-browser` (print the address only),
 `--port N`. Results, uploads and caches go to `~/imat_tool_results` (change it
 with `IMAT_HOME=/path`). If it fails with a FUSE error, install `libfuse2`
 (`fuse` on some distributions) or run it with `--appimage-extract-and-run`.
+
+## Quick start on Windows
+
+1. Download `imat_tool-1.0.1-Setup.exe` from the [release page](https://github.com/Bioinformatikci/bioinformatics-portfolio-projects/releases/tag/imat-tool-v1.0.1).
+2. Double-click it; no administrator rights are needed. Windows SmartScreen may warn because the
+   installer is not code-signed: click "More info", then "Run anyway".
+3. Keep the default install folder (`%LOCALAPPDATA%\imat_tool`), then start "Human-GEM iMAT" from the
+   Start menu. The tool opens in your browser; keep the console window open while you work.
+
+Results go to `C:\Users\<you>\imat_tool_results`. Details, Gurobi license tips and the Windows test
+report are in [`packaging/windows/`](packaging/windows/).
 
 ## Quick start from source
 
@@ -60,7 +71,7 @@ tests with `.venv/bin/python -m pip install pytest` once, then
 no Gurobi license. To build your own AppImage, see
 [`packaging/linux/appimage/`](packaging/linux/appimage/).
 
-The tool supports Linux (x86_64) only. Windows and macOS are not supported yet.
+The source launchers support Linux (x86_64). Windows users should use the installer above. macOS is not supported yet.
 
 ## Requirements
 

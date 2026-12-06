@@ -8,7 +8,7 @@ Start with the first three projects. The table lists each project's status and a
 
 | Project | Status | Focus | Main tools | Inspect |
 | --- | --- | --- | --- | --- |
-| [`imat-tool/`](imat-tool/) | Complete | Browser and terminal tool for per-sample Human-GEM iMAT, Fisher and reporter-like analysis, and optional gene zeroing; Linux AppImage download | Python, NiceGUI, COBAMP, TROPPO, Human-GEM, Gurobi | [Download](https://github.com/Bioinformatikci/bioinformatics-portfolio-projects/releases/tag/imat-tool-v1.0.1) · [Example results](imat-tool/example_results/) |
+| [`imat-tool/`](imat-tool/) | Complete | Browser and terminal tool for per-sample Human-GEM iMAT, Fisher and reporter-like analysis, and optional gene zeroing; Linux AppImage and Windows installer downloads | Python, NiceGUI, COBAMP, TROPPO, Human-GEM, Gurobi | [Download](https://github.com/Bioinformatikci/bioinformatics-portfolio-projects/releases/tag/imat-tool-v1.0.1) · [Example results](imat-tool/example_results/) |
 | [`splicing-pathogenicity-imat-demo/`](splicing-pathogenicity-imat-demo/) | Complete | Three-stage Human-GEM iMAT workflow on a synthetic 200-sample cohort, with computed matrices, figures, and an HTML results report | Python, COBAMP, TROPPO, Human-GEM, Gurobi, R | [Live report](https://bioinformatikci.github.io/insights-from-biodata/projects/synthetic-imat/index.html) |
 | [`geo-psoriasis-expression-analysis/`](geo-psoriasis-expression-analysis/) | Complete | GEO psoriasis expression analysis with differential testing and result plots | R, GEOquery, Biobase | [Report](geo-psoriasis-expression-analysis/reports/original_analysis_report.pdf) |
 | [`protein-domain-annotation-mini-organism/`](protein-domain-annotation-mini-organism/) | Complete | ORF-level protein annotation with BLAST, Pfam, and marker-gene placement | Python, Biopython, pandas, matplotlib | [Report](protein-domain-annotation-mini-organism/reports/protein_domain_annotation_report.pdf) |
@@ -21,7 +21,7 @@ For a full RNA-seq example, see [`rna-seq-workflow`](https://github.com/Bioinfor
 
 ## Highlighted Work
 
-- [Human-GEM iMAT tool](imat-tool/): run per-sample Human-GEM iMAT in your browser or terminal. [Download the Linux AppImage](https://github.com/Bioinformatikci/bioinformatics-portfolio-projects/releases/tag/imat-tool-v1.0.1) and run it without installing anything, or use the source code to inspect and change the tool. The bundled [example results](imat-tool/example_results/) come from a synthetic demo and are not biological or clinical findings.
+- [Human-GEM iMAT tool](imat-tool/): run per-sample Human-GEM iMAT in your browser or terminal. [Download the Linux AppImage](https://github.com/Bioinformatikci/bioinformatics-portfolio-projects/releases/tag/imat-tool-v1.0.1) and run it without installing anything, or install the Windows version from the same release, or use the source code to inspect and change the tool. The bundled [example results](imat-tool/example_results/) come from a synthetic demo and are not biological or clinical findings.
 
 - Sequence alignment notebook with PAM-style matrix calculations and a rendered HTML version for quick review.
 - Protein-domain annotation project with ORF annotations, Pfam architecture plots, and marker-gene phylogenetic placement.

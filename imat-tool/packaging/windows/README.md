@@ -1,13 +1,16 @@
-# Windows packaging — NOT STARTED
+# Windows installer
 
-Status (2026-11-29): no Windows package exists yet. Nothing here has been tested on Windows.
+`imat_tool-1.0.1-Setup.exe` is a per-user Windows 10/11 (64-bit) installer with Python 3.10 and all
+packages bundled. The installer is too large for the repository (about 172 MB), so it is attached to the
+[`imat-tool-v1.0.1` release](https://github.com/Bioinformatikci/bioinformatics-portfolio-projects/releases/tag/imat-tool-v1.0.1).
 
-- `start.bat` — folder-install launcher (creates `.venv`, needs Python 3.10 from python.org).
-  **Untested.** Moved here from the repo root so the Linux zip no longer ships it.
-  It uses `%~dp0`, so it must sit in the package ROOT (next to `imat_gui.py`) when a
-  Windows package is built.
+- [`HOW_TO_USE.txt`](HOW_TO_USE.txt): requirements, installation, solver and model choice, troubleshooting.
+- [`TEST_REPORT.md`](TEST_REPORT.md): what was tested on Windows 11, results, and what is not verified.
+- [`imat_tool-1.0.1-Setup.exe.sha256`](imat_tool-1.0.1-Setup.exe.sha256): checksum of the installer.
+  Check it in PowerShell with `Get-FileHash .\imat_tool-1.0.1-Setup.exe -Algorithm SHA256`.
 
-Idea for the package (to be approved before starting): portable CPython 3.10
-(python-build-standalone, Windows x86_64) + pinned packages from constraints.txt +
-gurobipy, plus a launcher, shipped as a zip; testing needs a real Windows machine or VM.
-A finished package would be attached to the repository's GitHub Releases.
+The installer is not code-signed, so Windows SmartScreen asks for confirmation ("More info" > "Run anyway").
+
+The Windows build adds Windows-specific fixes and an optional custom SBML model on top of the Linux code
+in this folder; see `TEST_REPORT.md` for details. `start.bat` is an older, untested folder-install
+launcher and is not used by the installer.
