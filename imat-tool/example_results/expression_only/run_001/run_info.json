@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-07T00:29:56",
+  "kind": "expression_only",
+  "status": "complete",
+  "solver": "GUROBI",
+  "case_label": "ad",
+  "control_label": "control",
+  "reaction_filter": "raw",
+  "metadata_path": "<tool folder>/demo_data/metadata_4_control_4_ad.tsv",
+  "step2": {
+    "output": "step2/run_001",
+    "mapped_file": "step2/run_001/human_gem_mapped_expression.tsv",
+    "cutoff_file": "step2/run_001/expression_cutoffs.tsv",
+    "protein_file": "step2/run_001/protein_coding_expression.tsv"
+  }
+}

@@ -1,0 +1,8 @@
+Expression-only iMAT analysis summary
+Control group: control (4); case group: ad (4)
+Solver: GUROBI; reactions: 13070
+Fisher reactions (ad versus control): raw p < 0.05 = 1418
+Reporter-like input: reactions with raw p < 0.05
+Reporter-like pathways: corrected p < 0.05 = 0
+Reporter-like pathways with an undefined corrected p: 87 (every altered reaction had the same Fisher p-value, so permutation cannot test them; this is a sample-size limit, not a negative result)
+Files: vectors/ (one per sample); reaction_activity_matrix.tsv; sample_summary.tsv; statistics/fisher_all_reactions.tsv; reporter/reporter_like_all_pathways.tsv; figures/ (active_reactions.png, fisher_reactions.png, reporter_pathways.png); analysis_summary.tsv.

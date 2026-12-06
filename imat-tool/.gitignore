@@ -2,7 +2,9 @@
 results/
 __pycache__/
 *.pyc
-.DS_Store
-.idea/
-.vscode/
 .pytest_cache/
+dist/
+.appimage-cache/
+.appimage-work/
+*.AppImage
+.claude/

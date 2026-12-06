@@ -8,7 +8,7 @@ Start with the first three projects. The table lists each project's status and a
 
 | Project | Status | Focus | Main tools | Inspect |
 | --- | --- | --- | --- | --- |
-| [`imat-tool/`](imat-tool/) | Complete | Interactive terminal tool for per-sample Human-GEM iMAT, Fisher and reporter-like analysis, and optional gene zeroing, with a synthetic demo | Python, COBAMP, TROPPO, Human-GEM, Gurobi | [Demo results](imat-tool/demo_results/) |
+| [`imat-tool/`](imat-tool/) | Complete | Browser and terminal tool for per-sample Human-GEM iMAT, Fisher and reporter-like analysis, and optional gene zeroing; Linux AppImage download | Python, NiceGUI, COBAMP, TROPPO, Human-GEM, Gurobi | [Download](https://github.com/Bioinformatikci/bioinformatics-portfolio-projects/releases/tag/imat-tool-v1.0.1) · [Example results](imat-tool/example_results/) |
 | [`splicing-pathogenicity-imat-demo/`](splicing-pathogenicity-imat-demo/) | Complete | Three-stage Human-GEM iMAT workflow on a synthetic 200-sample cohort, with computed matrices, figures, and an HTML results report | Python, COBAMP, TROPPO, Human-GEM, Gurobi, R | [Live report](https://bioinformatikci.github.io/insights-from-biodata/projects/synthetic-imat/index.html) |
 | [`geo-psoriasis-expression-analysis/`](geo-psoriasis-expression-analysis/) | Complete | GEO psoriasis expression analysis with differential testing and result plots | R, GEOquery, Biobase | [Report](geo-psoriasis-expression-analysis/reports/original_analysis_report.pdf) |
 | [`protein-domain-annotation-mini-organism/`](protein-domain-annotation-mini-organism/) | Complete | ORF-level protein annotation with BLAST, Pfam, and marker-gene placement | Python, Biopython, pandas, matplotlib | [Report](protein-domain-annotation-mini-organism/reports/protein_domain_annotation_report.pdf) |
@@ -21,7 +21,7 @@ For a full RNA-seq example, see [`rna-seq-workflow`](https://github.com/Bioinfor
 
 ## Highlighted Work
 
-- [Interactive iMAT tool](imat-tool/): run per-sample Human-GEM iMAT from a terminal prompt, then inspect the bundled [demo results](imat-tool/demo_results/). Synthetic demo results are not biological or clinical findings.
+- [Human-GEM iMAT tool](imat-tool/): run per-sample Human-GEM iMAT in your browser or terminal. [Download the Linux AppImage](https://github.com/Bioinformatikci/bioinformatics-portfolio-projects/releases/tag/imat-tool-v1.0.1) and run it without installing anything, or use the source code to inspect and change the tool. The bundled [example results](imat-tool/example_results/) come from a synthetic demo and are not biological or clinical findings.
 
 - Sequence alignment notebook with PAM-style matrix calculations and a rendered HTML version for quick review.
 - Protein-domain annotation project with ORF annotations, Pfam architecture plots, and marker-gene phylogenetic placement.
@@ -52,7 +52,7 @@ The repository contains Burak Keskin's portfolio work. The synthetic iMAT demons
 
 This is a portfolio-oriented repository. Some scripts are compact analysis examples or workflow notes rather than fully packaged software. Where external datasets are required, the relevant project README explains the expected input files.
 
-Large raw sequencing files, model archives, and temporary analysis outputs are excluded from version control. The exception is `imat-tool/`, which bundles the Human-GEM 1.12.0 SBML model so the tool runs as cloned. The synthetic iMAT project includes curated compressed reaction matrices and result tables so the figures can be audited without rerunning the solver. Small coursework datasets needed by the Shiny examples are included so those apps can be reviewed locally.
+Large raw sequencing files, model archives, and temporary analysis outputs are excluded from version control. The exception is `imat-tool/`, which bundles the Human-GEM 1.12.0 SBML model so the tool runs as cloned; its single-file Linux AppImage is attached to a GitHub release instead of being committed. The synthetic iMAT project includes curated compressed reaction matrices and result tables so the figures can be audited without rerunning the solver. Small coursework datasets needed by the Shiny examples are included so those apps can be reviewed locally.
 
 ## Suggested Use
 

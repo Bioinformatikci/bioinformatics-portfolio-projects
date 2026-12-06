@@ -25,22 +25,9 @@ for i,r in df2.iterrows():
     p_values.append(p)
 
 df2['p_value'] = p_values
-df2.to_csv("HW_GBM_DEVAM.csv")
+df2.to_csv("gbm_expression_results.csv")
 
 p_005 = df2[df2["p_value"]<=0.05]
 p_005.to_csv("p_005.csv")
 p_001 = df2[df2["p_value"]<=0.01]
 p_001.to_csv("P_001.csv")
-
-
-
-
-
-
-
-
-
-
-
-
-

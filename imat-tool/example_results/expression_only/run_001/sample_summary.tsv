@@ -1,0 +1,9 @@
+sample_id	group	active_reactions	imat_objective	high_reactions	low_reactions	troppo_status	solver	result_type	source
+control_001	control	7345	4812.99999999819	3926	1699	optimal	GUROBI	reaction_matrix_no_gem	solved
+control_002	control	7224	4676.999999999199	3631	1868	optimal	GUROBI	reaction_matrix_no_gem	solved
+control_003	control	7428	4563.999999998991	3659	1755	optimal	GUROBI	reaction_matrix_no_gem	solved
+control_004	control	7375	4677.999999998991	3827	1659	optimal	GUROBI	reaction_matrix_no_gem	solved
+ad_001	ad	6524	4508.0	3447	1891	optimal	GUROBI	reaction_matrix_no_gem	solved
+ad_002	ad	6868	4548.0	3517	1853	optimal	GUROBI	reaction_matrix_no_gem	solved
+ad_003	ad	7247	4966.999999999751	4020	1851	optimal	GUROBI	reaction_matrix_no_gem	solved
+ad_004	ad	6835	4599.0	3595	1824	optimal	GUROBI	reaction_matrix_no_gem	solved

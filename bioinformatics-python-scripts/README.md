@@ -26,10 +26,10 @@ This folder contains Python scripts written while practicing bioinformatics prog
 
 | Script | Expected input | Generated output |
 | --- | --- | --- |
-| `gbm_gene_expression_analysis.py` | `HW_GBM.csv` | `FC_increase.csv`, `FC_decrease.csv`, `HW_GBM_DEVAM.csv`, `p_005.csv`, `P_001.csv` |
-| `gbm_volcano_plot.py` | `HW_GBM_DEVAM.csv` | Volcano-style matplotlib figure |
+| `gbm_gene_expression_analysis.py` | `HW_GBM.csv` | `FC_increase.csv`, `FC_decrease.csv`, `gbm_expression_results.csv`, `p_005.csv`, `P_001.csv` |
+| `gbm_volcano_plot.py` | `gbm_expression_results.csv` | `gbm_volcano_plot.png` |
 | `genome_assembly_shortest_superstring.py` | `gen.fasta` | Shortest superstring printed to standard output |
-| `lcsm_shared_motif_search.py` | FASTA-formatted sequence file, currently referenced as `../txt.txt` | Longest shared motif printed to standard output |
+| `lcsm_shared_motif_search.py` | FASTA file given as the first argument (default `sequences.fasta`) | Longest shared motif printed to standard output |
 | `sliding_motif_tracker.py` | `gen.fasta`, `motifs.fasta` | `motif_chain_hits.txt` |
 | `variant_population_analysis.py` | `variants.tsv` | `stats_and_counts.txt`, `filtered.tsv`, `venn_diagram.png` |
 

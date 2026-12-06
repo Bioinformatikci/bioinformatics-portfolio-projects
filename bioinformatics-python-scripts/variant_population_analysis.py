@@ -28,8 +28,8 @@ def calc_stats(df):
 
 def filter_variants(df):
     df["Pop_Mean_Freq"] = df.groupby("Population")["Frequency"].transform("mean")
-    sartlar = ((df["Frequency"]>df["Pop_Mean_Freq"]) & (df["Clinical_Significance"] == "Pathogenic"))
-    filtered_df = df[sartlar]
+    conditions = (df["Frequency"] > df["Pop_Mean_Freq"]) & (df["Clinical_Significance"] == "Pathogenic")
+    filtered_df = df[conditions]
     return filtered_df
 
 def plot_venn(df):
@@ -37,10 +37,11 @@ def plot_venn(df):
     pop_sets = {}
     for pop in populations:
         pop_sets[pop] = set(df[df["Population"] == pop]["Variant"])
-        print(pop_sets)
+    if len(pop_sets) != 3:
+        raise ValueError(f"A three-set Venn diagram needs exactly 3 populations, found {len(pop_sets)}.")
     plt.figure(figsize=(7,7))
     venn3([pop_sets[pop] for pop in populations])
-    plt.title("Venn Ortak Benzersiz Varyantlar")
+    plt.title("Shared and unique variants by population")
     plt.savefig("venn_diagram.png")
     plt.show()
 
@@ -57,8 +58,7 @@ def main():
         file.write(str(counts))
 
     filtered_df = filter_variants(df)
-    with open("filtered.tsv", "w") as file:
-        file.write(str(filtered_df))
+    filtered_df.to_csv("filtered.tsv", sep="\t", index=False)
 
     plot_venn(df)
 

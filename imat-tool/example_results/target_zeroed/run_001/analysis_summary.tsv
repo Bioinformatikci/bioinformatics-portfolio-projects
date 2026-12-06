@@ -1,0 +1,2 @@
+case_group	control_group	solver	samples	control_samples	case_samples	target_pairs	changed_expression_cells	control_expression_cells_changed	control_reaction_cells_changed	case_reactions_changed_in_any_sample	reaction_filter	fisher_raw_p_lt_0_05	reporter_corrected_p_lt_0_05	reporter_corrected_p_undefined
+ad	control	GUROBI	8	4	4	8	8	0	0	2033	raw	1260	0	84

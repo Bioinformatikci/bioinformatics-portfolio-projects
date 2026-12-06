@@ -1,36 +1,42 @@
-file = open("../txt.txt", "r+")
-
-dna_list = []
-string = ""
-for i in file:
-    if i[0] == ">":
-        if string != "":
-            dna_list.append(string)
-        string = ""
-        continue
-    string += i.replace("\n","")
-print(dna_list)
-
-shared_motif_list = []
-def create_motif(dna,uzunluk):
-    global shared_motif_list
-    for i in range(len(dna)-uzunluk+1):
-        shared_motif_list.append(dna[i:i+uzunluk])
-
-def all_sub_motifs(dna_len):
-    for i in range(1,dna_len+1):
-        create_motif(dna_list[0],i)
-
-all_sub_motifs((len(dna_list[0])))
-
-for motif in shared_motif_list[::-1]:
-    check = 0
-    for dna in dna_list:
-        if motif in dna:
-            check +=1
-    if check == len(dna_list):
-        print(motif)
-        break
+"""Find the longest motif shared by every sequence in a FASTA file."""
+import sys
 
 
+def read_fasta(filepath):
+    sequences = []
+    current = []
+    with open(filepath, "r", encoding="utf-8") as file:
+        for line in file:
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith(">"):
+                if current:
+                    sequences.append("".join(current))
+                current = []
+            else:
+                current.append(line)
+    if current:
+        sequences.append("".join(current))
+    return sequences
 
+
+def longest_shared_motif(sequences):
+    if not sequences:
+        return ""
+    shortest = min(sequences, key=len)
+    for length in range(len(shortest), 0, -1):
+        for start in range(len(shortest) - length + 1):
+            motif = shortest[start:start + length]
+            if all(motif in sequence for sequence in sequences):
+                return motif
+    return ""
+
+
+def main():
+    filepath = sys.argv[1] if len(sys.argv) > 1 else "sequences.fasta"
+    print(longest_shared_motif(read_fasta(filepath)))
+
+
+if __name__ == "__main__":
+    main()

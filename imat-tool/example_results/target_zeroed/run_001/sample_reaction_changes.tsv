@@ -1,0 +1,9 @@
+sample_id	group	active_before	active_after	reactions_gained	reactions_lost
+control_001	control	7345	7345	0	0
+control_002	control	7224	7224	0	0
+control_003	control	7428	7428	0	0
+control_004	control	7375	7375	0	0
+ad_001	ad	6524	6448	319	395
+ad_002	ad	6868	6676	266	458
+ad_003	ad	7247	7092	265	420
+ad_004	ad	6835	6613	318	540

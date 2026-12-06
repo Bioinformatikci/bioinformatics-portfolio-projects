@@ -1,0 +1,2 @@
+control_group	case_group	solver	control_samples	case_samples	reactions	reaction_filter	fisher_raw_p_lt_0_05	reporter_corrected_p_lt_0_05	reporter_corrected_p_undefined
+control	ad	GUROBI	4	4	13070	raw	1418	0	87

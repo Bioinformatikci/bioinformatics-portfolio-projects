@@ -1,0 +1,9 @@
+sample_id	gene_id	reason
+ad_001	ENSG00000169710	demo: FASN, fatty acid synthesis (all cases)
+ad_002	ENSG00000169710	demo: FASN, fatty acid synthesis (all cases)
+ad_003	ENSG00000169710	demo: FASN, fatty acid synthesis (all cases)
+ad_004	ENSG00000169710	demo: FASN, fatty acid synthesis (all cases)
+ad_001	ENSG00000100075	demo: SLC25A1, mitochondrial citrate transport
+ad_002	ENSG00000160868	demo: CYP3A4, drug and bile acid metabolism
+ad_003	ENSG00000162368	demo: CMPK1, pyrimidine metabolism
+ad_004	ENSG00000103257	demo: SLC7A5, amino acid transport
